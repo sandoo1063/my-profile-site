@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김두산 | 브랜드 유통 강사</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts - Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar background transition on scroll */
+        .navbar {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            @apply bg-slate-900 shadow-lg;
+        }
+
+        /* Hero section background gradient */
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+        }
+
+        /* Project card hover effect */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            @apply shadow-xl;
+        }
+
+        /* Section fade-in animation */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navbar active link */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link.active {
+            @apply text-emerald-400;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #4ade80;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+
+        /* Gradient placeholder for project images */
+        .gradient-placeholder {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .gradient-placeholder-2 {
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+        }
+
+        .gradient-placeholder-3 {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            max-width: 640px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close:hover {
+            color: #10b981;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white">
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar fixed w-full top-0 z-50 bg-slate-950 bg-opacity-90">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-bold text-emerald-400">
+                김두산
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="nav-link active">소개</a>
+                <a href="#skills" class="nav-link">기술 스택</a>
+                <a href="#projects" class="nav-link">프로젝트</a>
+                <a href="#contact" class="nav-link">연락처</a>
+            </div>
+
+            <!-- Mobile Hamburger Menu -->
+            <button class="md:hidden text-white text-2xl" id="menuToggle">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu md:hidden bg-slate-900" id="mobileMenu">
+            <div class="flex flex-col gap-4 px-4 py-4">
+                <a href="#about" class="nav-link active">소개</a>
+                <a href="#skills" class="nav-link">기술 스택</a>
+                <a href="#projects" class="nav-link">프로젝트</a>
+                <a href="#contact" class="nav-link">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero-bg pt-32 pb-20 px-4 min-h-screen flex flex-col justify-center items-center text-center">
+        <div class="fade-in max-w-3xl">
+            <h1 class="text-6xl md:text-7xl font-bold mb-4">김두산</h1>
+            <p class="text-xl md:text-2xl text-emerald-300 mb-6">
+                브랜드 유통업자 | 브랜드 유통 강사
+            </p>
+            <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                안녕하세요. 브랜드 유통 강사 김두산입니다.<br>
+                브랜드 유통 전문 지식과 실무 경험을 바탕으로 최고의 교육을 제공합니다.
+            </p>
+            <a href="#contact" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                연락하기 →
+            </a>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about" class="max-w-6xl mx-auto px-4 py-20">
+        <h2 class="text-4xl font-bold mb-12 text-center">소개</h2>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Profile Avatar -->
+            <div class="fade-in flex justify-center">
+                <div class="w-48 h-48 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-white text-7xl font-bold">
+                    KD
+                </div>
+            </div>
+
+            <!-- About Text -->
+            <div class="fade-in">
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    브랜드 유통 분야에서 10년 이상의 경험을 바탕으로, 현재는 브랜드 유통 강사로 활동하고 있습니다.
+                    실무 중심의 교육으로 많은 학생들을 지도하고 있으며, 지속적인 학습과 혁신을 추구합니다.
+                </p>
+
+                <!-- Core Competencies -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-800 p-4 rounded-lg">
+                        <div class="text-emerald-400 font-semibold">브랜드 전략</div>
+                        <div class="text-sm text-gray-400 mt-2">브랜드 개발 및 포지셔닝</div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-lg">
+                        <div class="text-emerald-400 font-semibold">유통 관리</div>
+                        <div class="text-sm text-gray-400 mt-2">채널 전략 및 운영</div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-lg">
+                        <div class="text-emerald-400 font-semibold">교육 강의</div>
+                        <div class="text-sm text-gray-400 mt-2">실무 중심 교육 전달</div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-lg">
+                        <div class="text-emerald-400 font-semibold">비즈니스 컨설팅</div>
+                        <div class="text-sm text-gray-400 mt-2">전략 자문 및 분석</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SKILLS SECTION ============ -->
+    <section id="skills" class="bg-slate-900 py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center">기술 스택 및 역량</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="fade-in bg-slate-800 p-6 rounded-lg">
+                    <div class="text-2xl mb-4">📊</div>
+                    <h3 class="text-xl font-semibold mb-3">브랜드 관리</h3>
+                    <div class="w-full bg-slate-700 rounded-full h-2 mb-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 95%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400">상급</p>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="fade-in bg-slate-800 p-6 rounded-lg" style="animation-delay: 0.1s;">
+                    <div class="text-2xl mb-4">🏪</div>
+                    <h3 class="text-xl font-semibold mb-3">유통 전략</h3>
+                    <div class="w-full bg-slate-700 rounded-full h-2 mb-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 90%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400">상급</p>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="fade-in bg-slate-800 p-6 rounded-lg" style="animation-delay: 0.2s;">
+                    <div class="text-2xl mb-4">🎓</div>
+                    <h3 class="text-xl font-semibold mb-3">교육 강의</h3>
+                    <div class="w-full bg-slate-700 rounded-full h-2 mb-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 92%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400">상급</p>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="fade-in bg-slate-800 p-6 rounded-lg" style="animation-delay: 0.3s;">
+                    <div class="text-2xl mb-4">📈</div>
+                    <h3 class="text-xl font-semibold mb-3">시장 분석</h3>
+                    <div class="w-full bg-slate-700 rounded-full h-2 mb-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 88%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400">중급</p>
+                </div>
+
+                <!-- Skill Card 5 -->
+                <div class="fade-in bg-slate-800 p-6 rounded-lg" style="animation-delay: 0.4s;">
+                    <div class="text-2xl mb-4">💼</div>
+                    <h3 class="text-xl font-semibold mb-3">비즈니스 컨설팅</h3>
+                    <div class="w-full bg-slate-700 rounded-full h-2 mb-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 87%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400">중급</p>
+                </div>
+
+                <!-- Skill Card 6 -->
+                <div class="fade-in bg-slate-800 p-6 rounded-lg" style="animation-delay: 0.5s;">
+                    <div class="text-2xl mb-4">🔧</div>
+                    <h3 class="text-xl font-semibold mb-3">프로젝트 관리</h3>
+                    <div class="w-full bg-slate-700 rounded-full h-2 mb-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400">중급</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS SECTION ============ -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 py-20">
+        <h2 class="text-4xl font-bold mb-12 text-center">프로젝트 포트폴리오</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Project Card 1 -->
+            <div class="fade-in project-card bg-slate-800 rounded-lg overflow-hidden">
+                <div class="gradient-placeholder h-48"></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">브랜드 유통 전략 컨설팅</h3>
+                    <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                        국내 유명 브랜드의 유통 채널 최적화 및 전략 수립 프로젝트
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-emerald-500 text-white text-xs px-3 py-1 rounded-full">컨설팅</span>
+                        <span class="bg-green-600 text-white text-xs px-3 py-1 rounded-full">전략</span>
+                    </div>
+                    <button data-modal="1" class="text-emerald-400 hover:text-emerald-300 text-sm font-semibold cursor-pointer">자세히 보기 →</button>
+                </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <!-- 수정 위치: 프로젝트 제목, 설명, 태그 변경 가능 -->
+            <div class="fade-in project-card bg-slate-800 rounded-lg overflow-hidden" style="animation-delay: 0.1s;">
+                <div class="gradient-placeholder-2 h-48"></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">온라인 브랜드 교육 프로그램</h3>
+                    <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                        중소 기업 및 창업자를 위한 맞춤형 브랜드 관리 교육 과정
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-teal-500 text-white text-xs px-3 py-1 rounded-full">교육</span>
+                        <span class="bg-emerald-600 text-white text-xs px-3 py-1 rounded-full">브랜딩</span>
+                    </div>
+                    <button data-modal="2" class="text-emerald-400 hover:text-emerald-300 text-sm font-semibold cursor-pointer">자세히 보기 →</button>
+                </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <!-- 수정 위치: 프로젝트 제목, 설명, 태그 변경 가능 -->
+            <div class="fade-in project-card bg-slate-800 rounded-lg overflow-hidden" style="animation-delay: 0.2s;">
+                <div class="gradient-placeholder-3 h-48"></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">유통 채널 분석 데이터 레포트</h3>
+                    <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                        시장 트렌드 분석 및 유통 채널별 성과 측정 보고서 작성
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-green-500 text-white text-xs px-3 py-1 rounded-full">분석</span>
+                        <span class="bg-teal-600 text-white text-xs px-3 py-1 rounded-full">리포트</span>
+                    </div>
+                    <button data-modal="3" class="text-emerald-400 hover:text-emerald-300 text-sm font-semibold cursor-pointer">자세히 보기 →</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section id="contact" class="bg-slate-900 py-20 px-4">
+        <div class="max-w-md mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-8">연락처</h2>
+
+            <div class="fade-in bg-slate-800 p-8 rounded-lg">
+                <div class="text-5xl mb-6">📧</div>
+                <p class="text-gray-400 mb-6">
+                    프로젝트, 교육 제의, 또는 협업에 대해 문의하세요.
+                </p>
+                <a href="mailto:sandoo1063@gmail.com" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    이메일 보내기
+                </a>
+                <p class="text-gray-300 mt-6 font-semibold">
+                    sandoo1063@gmail.com
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 px-4 text-center text-gray-500">
+        <p>&copy; 2026 김두산. All rights reserved.</p>
+    </footer>
+
+    <!-- ============ PROJECT MODAL ============ -->
+    <div id="projectModal" class="modal justify-center items-center">
+        <div class="modal-content">
+            <!-- Modal Close Button -->
+            <div class="flex justify-end p-4 border-b border-slate-700">
+                <button id="modalClose" class="modal-close text-gray-400 hover:text-white text-2xl transition-colors">✕</button>
+            </div>
+
+            <!-- Modal Image -->
+            <div id="modalImage" class="h-48 w-full"></div>
+
+            <!-- Modal Content -->
+            <div class="p-6">
+                <h2 id="modalTitle" class="text-2xl font-bold mb-4 text-emerald-400"></h2>
+                <p id="modalDescription" class="text-gray-300 text-base leading-relaxed mb-6"></p>
+
+                <!-- Modal Tags -->
+                <div id="modalTags" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ========== Navbar Scroll Effect ==========
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ========== Mobile Menu Toggle ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Close mobile menu when link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // ========== Active Nav Link Highlight ==========
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        function updateActiveLink() {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+        updateActiveLink(); // Initialize on page load
+
+        // ========== Intersection Observer for Fade-In Animation ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // ========== Project Modal Functionality ==========
+        const projectData = [
+            {
+                id: 1,
+                title: '브랜드 유통 전략 컨설팅',
+                description: '국내 유명 브랜드의 유통 채널 최적화 및 전략 수립. 오프라인·온라인 채널 통합 전략 설계, 파트너사 협상 지원',
+                tags: ['컨설팅', '전략', '유통'],
+                gradientClass: 'gradient-placeholder'
+            },
+            {
+                id: 2,
+                title: '온라인 브랜드 교육 프로그램',
+                description: '중소 기업 및 창업자를 위한 맞춤형 브랜드 관리 교육 과정. 실습 위주 커리큘럼 구성',
+                tags: ['교육', '브랜딩', '프로그램'],
+                gradientClass: 'gradient-placeholder-2'
+            },
+            {
+                id: 3,
+                title: '유통 채널 분석 데이터 레포트',
+                description: '시장 트렌드 분석 및 유통 채널별 성과 측정 보고서. 데이터 기반 의사결정 지원',
+                tags: ['분석', '리포트', '데이터'],
+                gradientClass: 'gradient-placeholder-3'
+            }
+        ];
+
+        const projectModal = document.getElementById('projectModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalImage = document.getElementById('modalImage');
+        const modalTags = document.getElementById('modalTags');
+
+        function openModal(id) {
+            const project = projectData.find(p => p.id === id);
+            if (!project) return;
+
+            // Update modal content
+            modalTitle.textContent = project.title;
+            modalDescription.textContent = project.description;
+
+            // Update image
+            modalImage.className = `h-48 w-full ${project.gradientClass}`;
+
+            // Update tags
+            modalTags.innerHTML = project.tags.map(tag =>
+                `<span class="bg-emerald-500 text-white text-xs px-3 py-1 rounded-full">${tag}</span>`
+            ).join('');
+
+            // Show modal and prevent body scroll
+            projectModal.classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal() {
+            projectModal.classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        // Event listeners for modal buttons
+        document.querySelectorAll('[data-modal]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const modalId = parseInt(button.getAttribute('data-modal'));
+                openModal(modalId);
+            });
+        });
+
+        // Close modal button
+        modalClose.addEventListener('click', closeModal);
+
+        // Close modal when clicking overlay
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeModal();
+            }
+        });
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
